@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch trình Huế Hội An Đà Nẵng</title>
+<meta name="claude:search" content="Trang lịch trình du lịch bốn ngày Huế, Hội An, Đà Nẵng dạng cuộn dọc. Người xem chọn ngày trên thanh điều hướng, đọc dòng thời gian từng ngày, các tuỳ chọn tham quan, gợi ý ăn uống, danh sách việc cần đặt trước có ô đánh dấu và bảng chi phí ước tính ở cuối trang. Giao diện xanh nước biển, có chế độ sáng và tối. Còn gọi là travel itinerary, kế hoạch chuyến đi miền Trung.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
+<style>
+/* Bố cục: một cột đọc dọc 760px, thanh chọn ngày dính trên cùng, mỗi ngày là một dòng thời gian */
+:root{--bg:#F3F6FA;--card:#FFFFFF;--ink:#12263A;--muted:#566779;--line:#D5DEE8;--accent:#1B5BB8;--tint:#E4EDFA;--gold:#8A5B00;--goldbg:#FBEFD2;--display:'Bricolage Grotesque','Be Vietnam Pro',Arial,sans-serif;--body:'Be Vietnam Pro',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0D1823;--card:#152434;--ink:#E7EEF5;--muted:#9DAFC1;--line:#27394C;--accent:#7DB0F7;--tint:#1B3048;--gold:#F2C562;--goldbg:#3A2F12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0D1823;--card:#152434;--ink:#E7EEF5;--muted:#9DAFC1;--line:#27394C;--accent:#7DB0F7;--tint:#1B3048;--gold:#F2C562;--goldbg:#3A2F12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+main,header.top{max-width:760px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.15;margin:0}
+h2{font-size:30px;margin-bottom:6px}
+h3{font-size:19px;font-family:var(--body);font-weight:700;margin:28px 0 10px}
+p{margin:0 0 12px}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{padding:44px 0 8px;border-top:1px solid var(--line);margin-top:36px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:20px}
+.small{font-size:14px;color:var(--muted)}
+.hero{margin:22px 0 0;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--tint)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 22px}
+.gal figure{margin:0;position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:var(--tint)}
+.gal .big{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 10px 8px;font-size:13px;font-weight:600;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.gal .wide{grid-column:1/-1;aspect-ratio:21/9}
+.gal.g4{grid-template-columns:repeat(4,1fr)}
+.gal.g2{grid-template-columns:1fr 1fr}
+@media (max-width:560px){.gal.g4{grid-template-columns:1fr 1fr}.gal figcaption{font-size:12px}}
+.pic{display:block;width:calc(100% + 28px);max-width:none;margin:-14px -14px 10px;aspect-ratio:16/9;object-fit:cover;border-radius:11px 11px 0 0}
+.place{margin-top:10px}
+.place .pics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;border-radius:12px;overflow:hidden}
+.place img{width:100%;height:clamp(150px,34vw,260px);object-fit:cover;display:block}
+.place .story{margin:10px 2px 0;font-size:15.5px;line-height:1.6;color:var(--ink);max-width:66ch}
+.place .info p{margin:0 0 6px;font-size:15px;color:var(--ink)}
+.place .tag,.opt .tag{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-top:8px}
+.place .tag{margin-top:0}
+.place .tag.when,.opt .tag.when{color:var(--gold)}
+.opts.g3{grid-template-columns:repeat(3,1fr)}
+.opts.g3 .pic{aspect-ratio:4/3}
+.opts.gapt{margin-top:12px}
+.opt span{display:block}
+@media (max-width:560px){.opts.g3{grid-template-columns:1fr}.opts.g3 .pic{aspect-ratio:16/9}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav.days{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.days div{max-width:760px;margin:0 auto;padding:10px 18px;display:flex;gap:8px;overflow-x:auto}
+nav.days a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+nav.days a.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+</style>
+<nav class="days" aria-label="Chọn phần"><div>
+<a href="#tong-quan">Tổng quan</a><a href="#thu-nam">Thứ Năm</a><a href="#thu-sau">Thứ Sáu</a><a href="#thu-bay">Thứ Bảy</a><a href="#chu-nhat">Chủ Nhật</a><a href="#an-uong">Ăn uống</a><a href="#dat-truoc">Đặt trước</a><a href="#luu-y">Lưu ý</a><a href="#chi-phi">Chi phí</a>
+</div></nav>
+
+<style>
+header.top{padding-top:40px}
+header.top h1{font-size:clamp(36px,8vw,58px);margin-bottom:12px}
+</style>
+<header class="top">
+<p class="kicker">Lịch trình 4 ngày 3 đêm</p>
+<h1>Huế – Hội An – Đà Nẵng</h1>
+<p class="sub">Thứ Năm đến Chủ Nhật, đi cùng nhóm bạn. Ngủ 1 đêm ở Huế và 2 đêm ở Đà Nẵng; Hội An đi trong chiều và tối thứ Sáu.</p>
+<figure class="hero"><img src="img/dai-noi-hue.jpg" alt="Ngọ Môn và Đại Nội Huế nhìn từ trên cao"></figure>
+<p class="small" style="margin-top:12px">Mốc có nhãn Cố định không dời được. Mọi giờ khác trong trang là ước lượng và có thể xê dịch.</p>
+</header>
+
+<main>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.strip a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.strip b{display:block;font-size:15px}
+.strip em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);margin-bottom:6px}
+.strip span{display:block;font-size:14px;color:var(--muted)}
+.sleep{display:grid;grid-template-columns:1fr 2fr 1fr;gap:10px;margin-top:10px}
+.sleep div{background:var(--tint);border-radius:10px;padding:9px 12px;font-size:14px;font-weight:600;text-align:center}
+.sleep div:last-child{background:none}
+@media (max-width:640px){.strip{grid-template-columns:1fr 1fr}.sleep{grid-template-columns:1fr}.sleep div:last-child{display:none}}
+</style>
+<section id="tong-quan" style="border-top:0;margin-top:8px">
+<p class="kicker">Tổng quan</p>
+<h2>Bốn ngày, hai chỗ ngủ</h2>
+<p class="sub">Bấm vào từng ngày để xem chi tiết.</p>
+<div class="strip">
+<a href="#thu-nam"><img class="pic" src="img/pha-tam-giang.jpg" alt="Hoàng hôn trên Phá Tam Giang" loading="lazy"><em>Thứ Năm</em><b>Huế</b><span>Đại Nội, Phá Tam Giang, sông Hương buổi tối</span></a>
+<a href="#thu-sau"><img class="pic" src="img/pho-co-hoi-an.jpg" alt="Thuyền đèn lồng trên sông Hoài, Hội An" loading="lazy"><em>Thứ Sáu</em><b>Huế → Hội An</b><span>Tàu sáng, rừng dừa, phố cổ</span></a>
+<a href="#thu-bay"><img class="pic" src="img/cau-rong.jpg" alt="Cầu Rồng phun lửa ban đêm" loading="lazy"><em>Thứ Bảy</em><b>Đà Nẵng</b><span>Sơn Trà, Mỹ Khê, Cầu Rồng</span></a>
+<a href="#chu-nhat"><img class="pic" src="img/ngu-hanh-son-ben-ngoai.jpg" alt="Tháp chùa trên Ngũ Hành Sơn" loading="lazy"><em>Chủ Nhật</em><b>Đà Nẵng</b><span>Sáng tự do, tối bay về</span></a>
+</div>
+<div class="sleep"><div>Ngủ ở Huế, 1 đêm</div><div>Ngủ ở Đà Nẵng, 2 đêm</div><div></div></div>
+</section>
+
+<style>
+ol.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line);margin-left:6px}
+ol.tl li{position:relative;padding:0 0 18px 22px}
+ol.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+ol.tl time{display:block;font-size:14px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+ol.tl b{display:block;font-size:17px}
+ol.tl span{display:block;font-size:15px;color:var(--muted)}
+ol.tl li.fix::before{background:var(--gold);border-color:var(--gold)}
+ol.tl li.fix time{color:var(--gold)}
+.chip{display:inline-block;font-size:12px;font-weight:700;color:var(--gold);background:var(--goldbg);border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.opt b{display:block}
+.opt em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);margin:2px 0 6px}
+.opt span{font-size:15px;color:var(--muted)}
+.opt.tight{border-color:var(--gold)}
+.opt.tight em{color:var(--gold)}
+@media (max-width:520px){.opts{grid-template-columns:1fr}}
+.eat{background:var(--tint);border-radius:12px;padding:16px 18px;margin-top:22px}
+.eat h4{margin:0 0 8px;font-size:16px}
+.eat ul{margin:0;padding-left:18px}
+.eat li{margin-bottom:5px;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 50px;position:relative;margin-bottom:8px}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:var(--bg);font-size:13px;font-weight:700;display:grid;place-items:center}
+.steps b{font-variant-numeric:tabular-nums}
+.steps span{display:block;font-size:15px;color:var(--muted)}
+</style>
+<section id="thu-nam">
+<p class="kicker">Thứ Năm · Huế</p>
+<h2>Đại Nội buổi sáng, đầm phá buổi chiều</h2>
+<p class="sub">Gửi đồ ở homestay trước, 14:00 quay lại nhận phòng rồi đi tour.</p>
+<ol class="tl">
+<li class="fix"><time>7:15</time><b>Đáp sân bay Phú Bài <i class="chip">Cố định</i></b><span>Chưa kể thủ tục và lấy hành lý.</span></li>
+<li><time>7:45 – 8:30</time><b>Đi xe về trung tâm Huế</b><span>Khoảng 15 km, 30 phút.</span></li>
+<li><time>8:30 – 9:15</time><b>Gửi đồ ở homestay, ăn sáng</b><span>Hỏi trước homestay về việc gửi đồ sớm.</span></li>
+<li><time>9:15 – 11:45</time><b>Đại Nội Huế</b><span>Ngọ Môn, điện Thái Hoà, Tử Cấm Thành. Vé 200.000 đ.</span><div class="place"><div class="pics"><img src="img/dai-noi-hue.jpg" alt="Ngọ Môn và Đại Nội Huế nhìn từ trên cao" loading="lazy"></div><p class="story">Chuyến đi bắt đầu ở Ngọ Môn, khi trời còn mát và sân còn vắng. Từ đây đi thẳng vào điện Thái Hoà, vòng sang Hiển Lâm Các xem Cửu Đỉnh, rồi dừng chụp ảnh ở dãy Trường lang sơn đỏ. Phần lớn lối đi nằm ngoài trời, nên mùa mưa nhớ mang ô.</p></div></li>
+<li><time>12:00 – 13:45</time><b>Ăn trưa và một điểm tuỳ chọn</b><span>Chọn trong bốn điểm bên dưới.</span></li>
+<li><time>14:00</time><b>Nhận phòng homestay Huế</b><span>Nghỉ một chút trước tour.</span></li>
+<li class="fix"><time>15:30 – 19:00</time><b>Tour Phá Tam Giang <i class="chip">Cố định</i></b><span>Đi thuyền trên đầm, ngắm hoàng hôn, xem đời sống ngư dân. Giá tour khoảng 250–600 nghìn đồng, tuỳ mức ăn uống. <a href="https://www.tiktok.com/@tuandidau/video/7665941646072122632">Xem video giới thiệu tour trên TikTok</a></span><div class="place"><div class="pics"><img src="img/pha-tam-giang.jpg" alt="Ghe thuyền trên Phá Tam Giang lúc mặt trời lặn" loading="lazy"><img src="img/hai-san-tam-giang.jpg" alt="Mẹt hải sản nướng gồm cá, tôm, hàu" loading="lazy"></div><p class="story">Thuyền rời bến khi nắng đã dịu và len qua các hàng nò sáo giữa đầm. Nếu trời quang, mặt trời lặn ngay trên mặt nước vào khoảng 17:15, rồi cả nhóm ăn mẹt hải sản đầm phá trên nhà chồ lúc trời chuyển tối. Ngày mưa thì không có hoàng hôn, nên xem dự báo trước khi chốt tour.</p></div></li>
+<li><time>19:45 – 22:00</time><b>Sông Hương, phố đi bộ, chợ đêm</b><span>Đi bộ và ăn vặt, lộ trình bên dưới.</span></li>
+</ol>
+
+<h3>Tuỳ chọn buổi trưa: chọn một điểm</h3>
+<div class="opts">
+<div class="opt"><img class="pic" src="img/chua-thien-mu.jpg" alt="Tháp Phước Duyên chùa Thiên Mụ bên sông Hương" loading="lazy"><b>Chùa Thiên Mụ</b><em>4 km · miễn phí · 45 phút</em><span>Tháp Phước Duyên và góc nhìn xuống sông Hương. Dễ ghép nhất.</span></div>
+<div class="opt"><img class="pic" src="img/cung-an-dinh.jpg" alt="Mặt trước Cung An Định" loading="lazy"><b>Cung An Định</b><em>3 km · 50.000 đ · 40 phút</em><span>Kiến trúc Á – Âu, nhiều góc chụp ảnh.</span></div>
+<div class="opt"><img class="pic" src="img/ky-dai.jpg" alt="Phu Văn Lâu và Nghinh Lương Đình bên sông Hương" loading="lazy"><b>Kỳ Đài, Phu Văn Lâu</b><em>Ngay trước Đại Nội · miễn phí · 20 phút</em><span>Chụp ảnh bờ sông, ghép được với một điểm khác.</span></div>
+<div class="opt tight"><img class="pic" src="img/lang-khai-dinh.jpg" alt="Lăng Khải Định giữa đồi thông nhìn từ trên cao" loading="lazy"><b>Lăng Khải Định</b><em>10 km · 150.000 đ · sát giờ</em><span>Khảm sành sứ lộng lẫy. Cần gần 2 tiếng cả đi về, phải ăn trưa nhanh.</span></div>
+</div>
+<p class="small" style="margin-top:8px">Khoảng cách tính từ Đại Nội và là ước lượng.</p>
+
+<h3>Buổi tối sau tour: đi bộ bên sông Hương</h3>
+<ol class="steps">
+<li><b>19:45 · Phố đi bộ Nguyễn Đình Chiểu</b><span>Hàng ăn vặt ven sông, cầu gỗ lim và bãi cỏ ngồi ngắm sông. Mở 16:00–22:00 hằng ngày.</span></li>
+<li><b>20:45 · Cầu Trường Tiền</b><span>Đi bộ qua cầu lúc đèn đổi màu, chụp ảnh hai bờ.</span></li>
+<li><b>21:00 · Chợ đêm Đông Ba</b><span>Ăn vặt giá rẻ ngay đầu cầu bờ bắc. Giờ mở chưa xác minh, hỏi homestay trước khi đi.</span></li>
+</ol>
+<div class="opts g3 gapt"><div class="opt"><img class="pic" src="img/pho-di-bo.jpg" alt="Cầu đi bộ gỗ lim ven sông Hương buổi tối" loading="lazy"><b>Phố đi bộ Nguyễn Đình Chiểu</b><em>19:45</em><span>Về lại thành phố, bắt đầu ở bờ nam: ăn vặt dọc phố đi bộ, đi hết cầu gỗ lim sát mặt nước rồi ngồi bãi cỏ nhìn sang cầu Trường Tiền. Phố đông vui nhất từ 19:00 đến 21:30.</span></div><div class="opt"><img class="pic" src="img/cau-truong-tien.jpg" alt="Cầu Trường Tiền lên đèn nhiều màu" loading="lazy"><b>Cầu Trường Tiền</b><em>20:45</em><span>Khi trời tối hẳn, sáu nhịp cầu đổi màu liên tục. Chụp một tấm từ bờ nam nhìn chéo sang, rồi đi bộ qua cầu khoảng 10 phút.</span></div><div class="opt"><img class="pic" src="img/cho-dong-ba.jpg" alt="Hàng ăn vặt buổi tối cạnh chợ Đông Ba" loading="lazy"><b>Chợ đêm Đông Ba</b><em>21:00</em><span>Qua hết cầu là tới các hàng chè, bánh lọc, bún và đồ nướng ngồi ghế nhựa, giá bình dân. Giờ mở chưa xác minh, nên hỏi homestay trước khi đi.</span></div></div>
+
+<h3>Nếu không đi Phá Tam Giang: hai lăng và một hoàng hôn</h3>
+<p class="sub">Đi điểm xa nhất trước rồi quay dần về trung tâm. Tổng vé 300.000 đ mỗi người, cần xe máy hoặc taxi bao cả buổi.</p>
+<ol class="steps">
+<li><b>14:15 · Rời homestay</b><span>Đi về phía tây nam, khoảng 12 km.</span></li>
+<li><b>14:45 · Lăng Minh Mạng</b><span>75 phút. Bố cục đối xứng, hồ nước, không gian uy nghiêm. Vé 150.000 đ.</span></li>
+<li><b>16:10 · Lăng Khải Định</b><span>45 phút. Khảm sành sứ, kiến trúc Đông – Tây. Vé 150.000 đ.</span></li>
+<li><b>17:10 · Đồi Vọng Cảnh</b><span>Ngắm hoàng hôn trên sông Hương, về trung tâm khoảng 17:45.</span></li>
+</ol>
+<div class="opts g2 gapt"><div class="opt"><img class="pic" src="img/lang-minh-mang-1.jpg" alt="Lăng Minh Mạng và hồ nước nhìn từ trên cao" loading="lazy"><b>Lăng Minh Mạng</b><em>14:45</em><span>Điểm xa nhất nên đi đầu tiên, lúc đầu giờ chiều còn vắng. Lăng trải trên một trục thẳng dài 700 m, từ Đại Hồng Môn qua Minh Lâu tới Bửu Thành, hai bên là hồ nước.</span></div><div class="opt"><img class="pic" src="img/lang-minh-mang-2.jpg" alt="Minh Lâu nhìn qua cổng vòm" loading="lazy"><b>Minh Lâu, trong Lăng Minh Mạng</b><em>Trên đường đi vào</em><span>Trên đường đi vào, dừng ở khung cổng vòm nhìn thẳng về Minh Lâu. Đây là góc chụp quen thuộc nhất của lăng, đẹp nhất khi nắng chiều chiếu vào mặt trước.</span></div><div class="opt"><img class="pic" src="img/lang-khai-dinh.jpg" alt="Lăng Khải Định giữa đồi thông nhìn từ trên cao" loading="lazy"><b>Lăng Khải Định</b><em>16:10</em><span>Cách đó vài cây số là một lăng hoàn toàn khác: nhỏ, dốc, hơn trăm bậc thang. Lên tới cung Thiên Định sẽ thấy tường khảm sành sứ kín và bức Cửu long ẩn vân trên trần. Cần vào trước giờ đóng cửa, khoảng 17:00–17:30.</span></div><div class="opt"><img class="pic" src="img/doi-vong-canh.jpg" alt="Sông Hương nhìn từ Đồi Vọng Cảnh qua rừng thông" loading="lazy"><b>Đồi Vọng Cảnh</b><em>17:10</em><span>Trên đường về, ghé ngọn đồi thông nhìn xuống khúc sông Hương uốn cong. Đến trước lúc mặt trời lặn khoảng 30 phút là vừa; vào cửa tự do.</span></div></div>
+<p class="small">Bản nhẹ hơn: chỉ Lăng Tự Đức (cách trung tâm 7,5 km, vé 150.000 đ) rồi sang Đồi Vọng Cảnh gần đó. Các lăng thường đóng cửa khoảng 17:00–17:30.</p>
+
+<div class="eat"><h4>Ăn gì hôm nay</h4><ul>
+<li><b>Sáng:</b> bún bò Huế, ăn gần homestay trước khi vào Đại Nội.</li>
+<li><b>Trưa:</b> cơm hến hoặc bún hến, kèm bánh bèo, bánh nậm, bánh lọc.</li>
+<li><b>Trên tour:</b> giá tour 250–600 nghìn đồng tuỳ mức ăn uống, nên chốt trước gói có bữa tối trên đầm hay không. Nếu đã ăn trên tour thì tối chỉ cần ăn vặt.</li>
+<li><b>Tối:</b> nem lụi, bánh khoái, bánh ép, rồi chè Huế tráng miệng.</li>
+</ul></div>
+</section>
+
+<section id="thu-sau">
+<p class="kicker">Thứ Sáu · Huế → Đà Nẵng → Hội An</p>
+<h2>Tàu sáng, rừng dừa chiều, phố cổ tối</h2>
+<p class="sub">Ngày dài nhất của chuyến đi, từ 7:00 đến 21:15.</p>
+<ol class="tl">
+<li><time>7:00</time><b>Trả phòng homestay Huế, ra ga</b><span>Mua đồ ăn sáng mang lên tàu.</span></li>
+<li><time>7:45 – 10:35</time><b>Tàu HĐ1 Huế → Đà Nẵng</b><span>Ngồi bên trái để ngắm Lăng Cô và đèo Hải Vân. Kiểm tra lại giờ tàu khi đặt vé.</span><div class="place"><div class="pics"><img src="img/tau-hue-da-nang.jpg" alt="Đoàn tàu chạy trên cầu vòm ven biển ở đèo Hải Vân" loading="lazy"></div><p class="story">Chặng đầu tàu chạy qua đồng quê. Phần đáng chờ nằm ở nửa sau, khi tàu men theo đầm Lập An, vịnh Lăng Cô rồi ôm núi vượt đèo Hải Vân. Ngồi bên trái theo hướng tàu chạy để biển luôn ở phía cửa sổ của mình.</p></div></li>
+<li><time>11:00</time><b>Đến homestay Đà Nẵng, gửi đồ</b><span>Hỏi trước việc nhận phòng sớm; giờ nhận chuẩn thường là 14:00.</span></li>
+<li><time>11:30 – 12:45</time><b>Ăn trưa, nghỉ</b><span></span></li>
+<li><time>13:00 – 14:00</time><b>Đi xe sang Hội An</b><span>45–60 phút. Đặt xe khứ hồi từ đầu.</span></li>
+<li><time>14:00 – 16:00</time><b>Rừng dừa Bảy Mẫu</b><span>Thuyền thúng len giữa rừng dừa nước, xem quay thúng và quăng chài. Nên xong trước khi trời tối (khoảng 17:15).</span><div class="place"><div class="pics"><img src="img/rung-dua-bay-mau.jpg" alt="Thuyền thúng giữa rừng dừa nước" loading="lazy"></div><p class="story">Đến nơi lúc nắng bắt đầu dịu, mỗi thúng chở vài người len vào các lạch dừa hẹp. Giữa đường sẽ gặp màn quay thúng và xem quăng chài; ai thích có thể lên thúng thử quay. Mưa to thì thuyền có thể nghỉ, nên hỏi trước khi sang.</p></div></li>
+<li><time>16:30 – 18:00</time><b>Phố cổ, Chùa Cầu</b><span>Dạo và chụp ảnh lúc còn sáng.</span><div class="place"><div class="pics"><img src="img/chua-cau.jpg" alt="Chùa Cầu và nhà cổ tường vàng ở Hội An" loading="lazy"></div><p class="story">Từ rừng dừa về phố cổ vừa kịp lúc nắng xiên lên những bức tường vàng, giờ chụp ảnh đẹp nhất trong ngày. Đi bộ một vòng qua Chùa Cầu, Hội quán Phúc Kiến và nhà cổ Tấn Ký trước khi trời tối.</p></div></li>
+<li><time>18:00 – 20:00</time><b>Ăn tối, thả hoa đăng sông Hoài</b><span>Phố đèn lồng lên đèn.</span><div class="place"><div class="pics"><img src="img/pho-co-hoi-an.jpg" alt="Thuyền đèn lồng trên sông Hoài lúc lên đèn" loading="lazy"></div><p class="story">Khoảng 18:00 phố lên đèn trong lúc trời vẫn còn chút ánh xanh. Ăn tối xong, xuống thuyền thả hoa đăng trên sông Hoài, rồi đi bộ qua cầu An Hội sang dãy phố đèn lồng trước khi lên xe về.</p></div></li>
+<li><time>20:15 – 21:15</time><b>Xe về Đà Nẵng, nhận phòng</b><span>Báo trước với homestay là sẽ về muộn.</span></li>
+</ol>
+<div class="eat"><h4>Ăn gì hôm nay</h4><ul>
+<li><b>Sáng trên tàu:</b> bánh mì hoặc xôi mua từ Huế.</li>
+<li><b>Trưa ở Đà Nẵng:</b> mì Quảng, ăn nhanh gần homestay.</li>
+<li><b>Xế chiều ở Hội An:</b> bánh mì Hội An, chè bắp hoặc trà thảo mộc trong phố cổ.</li>
+<li><b>Tối ở Hội An:</b> cao lầu, cơm gà, hoành thánh chiên, bánh bao bánh vạc.</li>
+</ul></div>
+</section>
+
+<section id="thu-bay">
+<p class="kicker">Thứ Bảy · Đà Nẵng</p>
+<h2>Núi buổi sáng, biển buổi chiều, Cầu Rồng buổi tối</h2>
+<p class="sub">Trọn ngày ở Đà Nẵng, không phải canh giờ đi lại.</p>
+<ol class="tl">
+<li><time>8:00 – 11:00</time><b>Bán đảo Sơn Trà, Chùa Linh Ứng</b><span>Đường ven núi nhìn xuống biển, tượng Phật Bà, toàn cảnh thành phố.</span><div class="place"><div class="pics"><img src="img/ban-dao-son-tra.jpg" alt="Bán đảo Sơn Trà nhìn từ trên cao" loading="lazy"><img src="img/chua-linh-ung.jpg" alt="Tượng Phật Bà ở chùa Linh Ứng nhìn ra biển" loading="lazy"></div><p class="story">Sáng sớm trời trong, đường ven núi Sơn Trà nhìn xuống biển rất rõ. Điểm dừng chính là chùa Linh Ứng: tượng Phật Bà Quan Âm quay mặt ra biển, và từ sân chùa thấy trọn vịnh Đà Nẵng. Đường lên các điểm cao hơn khá dốc, nên xem lại quy định xe trước khi đi.</p></div></li>
+<li><time>11:30 – 14:30</time><b>Ăn trưa, nghỉ ở homestay</b><span></span></li>
+<li><time>15:00 – 17:30</time><b>Biển Mỹ Khê</b><span>Trời không hợp tắm biển thì đổi sang Ngũ Hành Sơn.</span><div class="place"><div class="pics"><img src="img/bien-my-khe.jpg" alt="Bãi biển Mỹ Khê cong dài nhìn từ trên cao" loading="lazy"></div><p class="story">Nghỉ trưa xong thì ra biển lúc nắng đã dịu. Bãi cát dài nhìn thẳng về Sơn Trà, nơi vừa đi buổi sáng; có thể thuê ván SUP hoặc chỉ dạo bộ dọc bờ. Tháng 12 biển có thể động, nên chỉ tắm ở khu có cứu hộ cắm cờ.</p></div></li>
+<li><time>18:30</time><b>Ăn tối, ghé chợ</b><span>Chợ Hàn hoặc Chợ Cồn.</span><div class="place"><div class="pics"><img src="img/cho-han.jpg" alt="Cổng Chợ Hàn" loading="lazy"></div><p class="story">Chợ thường vãn từ đầu tối, nên ghé Chợ Hàn mua đồ khô và đặc sản trước, rồi mới ngồi ăn tối gần sông Hàn để tiện đi bộ ra Cầu Rồng.</p></div></li>
+<li><time>20:15</time><b>Ra Cầu Rồng giữ chỗ</b><span>Đứng xa đầu rồng nếu không muốn ướt.</span></li>
+<li class="fix"><time>21:00</time><b>Cầu Rồng phun lửa, phun nước <i class="chip">Cố định</i></b><span>Chỉ có vào tối thứ Bảy và Chủ nhật.</span><div class="place"><div class="pics"><img src="img/cau-rong.jpg" alt="Cầu Rồng phun lửa ban đêm" loading="lazy"></div><p class="story">Đúng 21:00 rồng phun lửa hai lượt rồi chuyển sang phun nước. Chỗ xem rõ nhất là phía đầu rồng bên bờ đông, nên có mặt trước 20:30 để giữ chỗ; đứng sát quá sẽ ướt lúc phun nước.</p></div></li>
+<li><time>Sau 21:15</time><b>Cầu Tình Yêu, tượng Cá Chép Hóa Rồng</b><span>Ngay cạnh Cầu Rồng.</span><div class="place"><div class="pics"><img src="img/cau-tinh-yeu.jpg" alt="Đèn lồng trái tim đỏ trên Cầu Tình Yêu" loading="lazy"><img src="img/tuong-ca-chep.jpg" alt="Tượng Cá Chép Hóa Rồng phun nước bên sông Hàn" loading="lazy"></div><p class="story">Tan màn phun lửa, đi bộ vài phút là tới Cầu Tình Yêu với hàng đèn trái tim đỏ và tượng Cá Chép Hóa Rồng phun nước. Lúc này khách bắt đầu vãn, chụp ảnh với Cầu Rồng phía sau dễ hơn.</p></div></li>
+</ol>
+<div class="eat"><h4>Ăn gì hôm nay</h4><ul>
+<li><b>Sáng:</b> bún chả cá trước khi lên Sơn Trà.</li>
+<li><b>Trưa:</b> bánh tráng cuốn thịt heo chấm mắm nêm.</li>
+<li><b>Chiều ở biển:</b> kem bơ hoặc chè.</li>
+<li><b>Tối:</b> hải sản ven biển Mỹ Khê, hoặc bánh xèo và nem lụi nếu muốn ăn nhanh để kịp Cầu Rồng.</li>
+</ul></div>
+</section>
+
+<section id="chu-nhat">
+<p class="kicker">Chủ Nhật · Đà Nẵng</p>
+<h2>Buổi sáng tự do, tối bay về</h2>
+<p class="sub">Giờ bay về chưa chốt, nên ngày này mới chia theo buổi.</p>
+<ol class="tl">
+<li><time>Sáng</time><b>Điểm còn lại</b><span>Ngũ Hành Sơn (hang động, chùa, leo bộ nhẹ, khoảng 1,5 tiếng) hoặc biển Mỹ Khê nếu thứ Bảy chưa tắm.</span><div class="place"><div class="pics"><img src="img/ngu-hanh-son-trong-dong.jpg" alt="Ánh sáng rọi vào động Huyền Không" loading="lazy"><img src="img/ngu-hanh-son-ben-ngoai.jpg" alt="Tháp chùa nhiều tầng trên Ngũ Hành Sơn" loading="lazy"></div><p class="story">Nếu còn sức, buổi sáng cuối cùng dành cho Ngũ Hành Sơn. Leo bậc lên ngọn Thuỷ Sơn lúc trời còn mát, ghé tháp Xá Lợi rồi xuống động Huyền Không; gần trưa, nắng rọi qua giếng trời xuống nền động là lúc đẹp nhất.</p></div></li>
+<li><time>Trưa</time><b>Trả phòng homestay Đà Nẵng</b><span>Gửi lại hành lý nếu bay muộn.</span></li>
+<li><time>Chiều</time><b>Mua quà</b><span>Chợ Hàn hoặc Chợ Cồn.</span><div class="place"><div class="pics"><img src="img/cho-con.jpg" alt="Khu ăn vặt đông khách trong Chợ Cồn" loading="lazy"></div><p class="story">Trước khi ra sân bay, ghé khu ăn vặt giữa Chợ Cồn, gọi mỗi món một ít để cả nhóm chia nhau, rồi mua quà mang về.</p></div></li>
+<li><time>Tối</time><b>Ra sân bay Đà Nẵng</b><span>Có mặt trước giờ bay khoảng 2 tiếng.</span></li>
+</ol>
+<div class="eat"><h4>Ăn gì hôm nay</h4><ul>
+<li><b>Sáng:</b> mì Quảng hoặc bún mắm nêm.</li>
+<li><b>Trưa:</b> ăn vặt trong Chợ Cồn.</li>
+<li><b>Quà mang về:</b> tré, chả bò, bánh khô mè, mực rim.</li>
+</ul></div>
+</section>
+
+<style>
+.city{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.city h3{margin:0 0 8px}
+.city dl{margin:0;display:grid;grid-template-columns:150px 1fr;gap:6px 14px;font-size:15px}
+.city dt{font-weight:600}
+.city dd{margin:0;color:var(--muted)}
+.city p{font-size:14px;color:var(--muted);margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+@media (max-width:520px){.city dl{grid-template-columns:1fr}.city dd{margin-bottom:6px}}
+</style>
+<section id="an-uong">
+<p class="kicker">Ăn uống</p>
+<h2>Món nên thử ở từng nơi</h2>
+<p class="sub">Tên quán bên dưới là các quán lâu năm hay được nhắc. Mình chưa kiểm tra địa chỉ và giờ mở hiện tại, nên xem lại trên bản đồ trước khi đi.</p>
+<div class="city"><h3>Huế</h3><dl>
+<dt>Bún bò Huế</dt><dd>Nước dùng sả và mắm ruốc, ăn sáng là hợp nhất.</dd>
+<dt>Cơm hến, bún hến</dt><dd>Hến xào trộn rau sống, đậu phộng, tóp mỡ; rẻ và nhẹ bụng.</dd>
+<dt>Bánh bèo, nậm, lọc</dt><dd>Gọi một mẹt đủ loại để cả nhóm chia nhau.</dd>
+<dt>Nem lụi, bánh khoái</dt><dd>Chấm nước lèo đậu phộng, hợp ăn tối theo nhóm.</dd>
+<dt>Chè Huế</dt><dd>Chè bột lọc heo quay, chè đậu ván, chè hạt sen.</dd>
+</dl><p>Quán hay được nhắc: Bún bò Mệ Kéo, Quán Hạnh, Cơm hến Hoa Đông, Chè Hẻm.</p></div>
+<div class="city"><h3>Hội An</h3><dl>
+<dt>Cao lầu</dt><dd>Sợi mì dai, thịt xá xíu, rau Trà Quế; món riêng của Hội An.</dd>
+<dt>Cơm gà</dt><dd>Cơm vàng nấu nước luộc gà, gà xé trộn rau răm.</dd>
+<dt>Bánh mì Hội An</dt><dd>Hợp ăn xế sau khi đi rừng dừa về.</dd>
+<dt>Bánh bao bánh vạc</dt><dd>Còn gọi là bánh hoa hồng trắng, kèm hoành thánh chiên.</dd>
+<dt>Chè bắp, trà thảo mộc</dt><dd>Uống khi dạo phố cổ buổi tối.</dd>
+</dl><p>Quán hay được nhắc: Bánh mì Phượng, Madam Khánh, Cơm gà Bà Buội, Cao lầu Thanh.</p></div>
+<div class="city"><h3>Đà Nẵng</h3><dl>
+<dt>Mì Quảng</dt><dd>Ít nước, đậm vị, ăn kèm bánh tráng mè.</dd>
+<dt>Bánh tráng cuốn thịt heo</dt><dd>Thịt heo hai đầu da, chấm mắm nêm.</dd>
+<dt>Bánh xèo, nem lụi</dt><dd>Ăn nhanh, hợp tối thứ Bảy trước giờ Cầu Rồng.</dd>
+<dt>Bún chả cá</dt><dd>Nước dùng ngọt thanh, hợp ăn sáng.</dd>
+<dt>Hải sản</dt><dd>Các quán ven biển Mỹ Khê; hỏi giá theo ký trước khi gọi.</dd>
+</dl><p>Quán hay được nhắc: Mì Quảng Bà Mua, Trần (bánh tráng cuốn thịt heo), Bánh xèo Bà Dưỡng.</p></div>
+</section>
+
+<style>
+table.stay{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.stay th{font-size:13px;color:var(--accent);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.stay td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.stay tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+.todo{list-style:none;margin:16px 0 0;padding:0}
+.todo label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.todo input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--accent)}
+.todo input:checked+span{color:var(--muted);text-decoration:line-through}
+</style>
+<section id="dat-truoc">
+<p class="kicker">Homestay và việc cần đặt</p>
+<h2>Hai homestay, năm việc cần chốt</h2>
+<p class="sub">Đánh dấu việc đã xong; trình duyệt này sẽ nhớ lại lần sau.</p>
+<div class="scroll"><table class="stay">
+<tr><th>Homestay</th><th>Gửi đồ</th><th>Nhận phòng</th><th>Trả phòng</th><th>Nên chọn khu</th></tr>
+<tr><td><b>Huế, 1 đêm</b></td><td>Thứ Năm 8:30</td><td>Thứ Năm 14:00</td><td>Thứ Sáu 7:00</td><td>Gần ga Huế hoặc trung tâm</td></tr>
+<tr><td><b>Đà Nẵng, 2 đêm</b></td><td>Thứ Sáu 11:00</td><td>Thứ Sáu 11:00, hoặc 21:15 khi về</td><td>Chủ Nhật</td><td>Giữa biển Mỹ Khê và sông Hàn</td></tr>
+</table></div>
+<ul class="todo">
+<li><label><input type="checkbox" id="todo-hue"><span>Đặt homestay Huế, hỏi gửi đồ lúc 8:30 thứ Năm.</span></label></li>
+<li><label><input type="checkbox" id="todo-danang"><span>Đặt homestay Đà Nẵng, hỏi nhận phòng sớm 11:00 thứ Sáu và báo có thể về muộn.</span></label></li>
+<li><label><input type="checkbox" id="todo-train"><span>Mua vé tàu HĐ1 Huế → Đà Nẵng sáng thứ Sáu; kiểm tra lại giờ tàu khi đặt.</span></label></li>
+<li><label><input type="checkbox" id="todo-tour"><span>Xác nhận tour Phá Tam Giang: điểm đón, 15:30 là giờ đón hay giờ xuống thuyền, có kèm bữa tối không.</span></label></li>
+<li><label><input type="checkbox" id="todo-car"><span>Đặt xe khứ hồi Đà Nẵng ↔ Hội An chiều thứ Sáu (đi 13:00, về 20:15).</span></label></li>
+</ul>
+</section>
+
+<style>
+.notes{margin:0;padding:0;list-style:none}
+.notes li{padding:12px 0;border-bottom:1px solid var(--line)}
+.notes b{display:block}
+.notes span{color:var(--muted);font-size:15px}
+.open{background:var(--goldbg);border-radius:12px;padding:16px 18px;margin-top:22px}
+.open h4{margin:0 0 8px;font-size:16px;color:var(--gold)}
+.open ul{margin:0;padding-left:18px}
+footer{max-width:760px;margin:40px auto 0;padding:20px 18px 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+<section id="luu-y">
+<p class="kicker">Lưu ý</p>
+<h2>Trước khi đi</h2>
+<ul class="notes">
+<li><b>Thời tiết</b><span>Tháng 12 là mùa mưa ở miền Trung. Mang áo mưa; hoàng hôn ở phá, tắm biển và thuyền thúng đều phụ thuộc trời.</span></li>
+<li><b>Dự phòng khi mưa ở Huế</b><span>Đổi tour Phá Tam Giang sang tuyến hai lăng trong phần thứ Năm.</span></li>
+<li><b>Trang phục</b><span>Lăng và chùa yêu cầu quần áo kín vai, kín gối.</span></li>
+<li><b>Vé di tích Huế</b><span>Mua vé điện tử trước để khỏi xếp hàng ở Ngọ Môn. Giá vé trong trang theo bảng giá áp dụng từ 04/01/2026, nên kiểm tra lại tại quầy.</span></li>
+<li><b>Sức lực</b><span>Thứ Sáu kéo từ 7:00 đến 21:15, nên tối thứ Năm không về quá muộn.</span></li>
+</ul>
+<div class="open"><h4>Còn cần chốt</h4><ul>
+<li>Giờ bay về Chủ Nhật.</li>
+<li>Tour Phá Tam Giang: đã đặt chưa, đón ở đâu.</li>
+<li>Số người và phương tiện đi lại ở Huế.</li>
+<li>Ngày đi cụ thể, để kiểm tra thời tiết và giờ tàu.</li>
+</ul></div>
+</section>
+
+<style>
+table.cost{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.cost th{font-size:13px;color:var(--accent);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.cost td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.cost .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cost .how{color:var(--muted);font-size:14px}
+.cost .grp td{font-weight:700;background:var(--tint)}
+.cost .sum td{font-weight:700;border-top:2px solid var(--ink)}
+.cost tr:last-child td{border-bottom:0}
+.est{font-style:normal;font-size:11px;font-weight:700;color:var(--gold);background:var(--goldbg);border-radius:999px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.totals div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.totals em{display:block;font-style:normal;font-size:13px;font-weight:600;color:var(--accent)}
+.totals b{display:block;font-family:var(--display);font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums}
+.totals span{font-size:14px;color:var(--muted)}
+@media (max-width:520px){.totals{grid-template-columns:1fr}}
+</style>
+<section id="chi-phi">
+<p class="kicker">Chi phí ước tính</p>
+<h2>Mỗi người khoảng 3,3–6,5 triệu, chưa kể vé máy bay</h2>
+<p class="sub">Tính cho nhóm 3 người, mỗi người một phòng đơn. Số tiền là nghìn đồng cho một người; cột Thấp là đi tiết kiệm, cột Cao là chọn thoải mái và lấy hết các mục tuỳ chọn.</p>
+<div class="totals">
+<div><em>Xuất phát từ Hà Nội</em><b>6,0 – 9,2 triệu</b><span>Vé bay Hà Nội → Huế 1,4 triệu và Đà Nẵng → Hà Nội 1,3 triệu.</span></div>
+<div><em>Xuất phát từ Sài Gòn</em><b>5,7 – 8,9 triệu</b><span>Vé bay Sài Gòn → Huế 1,4 triệu và Đà Nẵng → Sài Gòn 1,0 triệu.</span></div>
+</div>
+<div class="scroll"><table class="cost">
+<tr><th>Khoản</th><th>Cách tính</th><th class="num">Thấp</th><th class="num">Cao</th></tr>
+<tr class="grp"><td colspan="2">Lưu trú, phòng đơn</td><td class="num">850</td><td class="num">1.450</td></tr>
+<tr><td>Homestay Huế, 1 đêm <i class="est">ước lượng</i></td><td class="how">Mỗi người một phòng</td><td class="num">250</td><td class="num">450</td></tr>
+<tr><td>Homestay Đà Nẵng, 2 đêm <i class="est">ước lượng</i></td><td class="how">300–500 nghìn mỗi đêm</td><td class="num">600</td><td class="num">1.000</td></tr>
+<tr class="grp"><td colspan="2">Xe trung chuyển</td><td class="num">730</td><td class="num">1.395</td></tr>
+<tr><td>Sân bay Phú Bài về trung tâm</td><td class="how">Taxi 200–300 nghìn một xe; đi chung thì chia đôi</td><td class="num">100</td><td class="num">300</td></tr>
+<tr><td>Đi lại trong Huế <i class="est">ước lượng</i></td><td class="how">Gọi xe cả ngày, gồm cả ra phá nếu tour không đón</td><td class="num">100</td><td class="num">230</td></tr>
+<tr><td>Tàu HĐ1 Huế → Đà Nẵng</td><td class="how">Giá vé ngày thường</td><td class="num">180</td><td class="num">400</td></tr>
+<tr><td>Ga Đà Nẵng về homestay <i class="est">ước lượng</i></td><td class="how">Một xe chia ba</td><td class="num">20</td><td class="num">35</td></tr>
+<tr><td>Xe Đà Nẵng ↔ Hội An <i class="est">ước lượng</i></td><td class="how">Xe riêng khứ hồi 600–800 nghìn, chia ba</td><td class="num">200</td><td class="num">270</td></tr>
+<tr><td>Thuê xe máy thứ Bảy <i class="est">ước lượng</i></td><td class="how">Hai xe 120–150 nghìn mỗi xe, cộng xăng, chia ba</td><td class="num">100</td><td class="num">120</td></tr>
+<tr><td>Homestay ra sân bay Đà Nẵng <i class="est">ước lượng</i></td><td class="how">Một xe chia ba</td><td class="num">30</td><td class="num">40</td></tr>
+<tr class="grp"><td colspan="2">Vé tham quan và tour</td><td class="num">720</td><td class="num">1.425</td></tr>
+<tr><td>Đại Nội Huế</td><td class="how">Vé người lớn</td><td class="num">200</td><td class="num">200</td></tr>
+<tr><td>Điểm tuỳ chọn buổi trưa</td><td class="how">Miễn phí đến 150 nghìn tuỳ điểm</td><td class="num">0</td><td class="num">150</td></tr>
+<tr><td>Tour Phá Tam Giang</td><td class="how">Tuỳ mức ăn uống</td><td class="num">250</td><td class="num">600</td></tr>
+<tr><td>Rừng dừa Bảy Mẫu</td><td class="how">Vé cổng 30 nghìn, cộng phần thuyền thúng</td><td class="num">130</td><td class="num">230</td></tr>
+<tr><td>Vé phố cổ Hội An</td><td class="how">Chỉ cần khi vào các điểm di tích</td><td class="num">80</td><td class="num">80</td></tr>
+<tr><td>Thuyền thả hoa đăng <i class="est">ước lượng</i></td><td class="how">Một thuyền chia ba, cộng hoa đăng</td><td class="num">60</td><td class="num">90</td></tr>
+<tr><td>Ngũ Hành Sơn <i class="est">ước lượng</i></td><td class="how">Tuỳ chọn sáng Chủ Nhật</td><td class="num">0</td><td class="num">75</td></tr>
+<tr class="grp"><td colspan="2">Ăn uống</td><td class="num">1.000</td><td class="num">1.800</td></tr>
+<tr><td>Bốn ngày ăn uống <i class="est">ước lượng</i></td><td class="how">250–450 nghìn mỗi ngày</td><td class="num">1.000</td><td class="num">1.800</td></tr>
+<tr class="grp"><td colspan="2">Thuê đồ và phát sinh</td><td class="num">20</td><td class="num">440</td></tr>
+<tr><td>Gửi đồ, tắm nước ngọt ở Mỹ Khê <i class="est">ước lượng</i></td><td class="how"></td><td class="num">20</td><td class="num">40</td></tr>
+<tr><td>Thuê cổ phục chụp ảnh ở Đại Nội <i class="est">ước lượng</i></td><td class="how">Tuỳ chọn</td><td class="num">0</td><td class="num">200</td></tr>
+<tr><td>Thuê ván SUP ở biển <i class="est">ước lượng</i></td><td class="how">Tuỳ chọn</td><td class="num">0</td><td class="num">200</td></tr>
+<tr class="sum"><td colspan="2">Tổng mỗi người, chưa kể vé máy bay</td><td class="num">3.320</td><td class="num">6.510</td></tr>
+</table></div>
+<p class="small" style="margin-top:12px">Dòng có nhãn ước lượng là con số mình tự ước tính, chưa đối chiếu báo giá. Các dòng còn lại lấy từ giá vé đã tra hoặc số bạn cung cấp. Chưa tính tiền mua quà.</p>
+<p class="small">Nếu đổi tour Phá Tam Giang sang tuyến hai lăng: bỏ dòng tour, thêm 300 nghìn vé hai lăng và phần xe bao buổi chiều. Nếu tour đã gồm bữa tối trên đầm thì tiền ăn ngày thứ Năm giảm tương ứng.</p>
+</section>
+
+</main>
+<footer>
+Nguồn đã dùng: <a href="https://baovanhoa.vn/du-lich/mo-ban-ve-tau-du-lich-ket-noi-di-san-mien-trung-21138.html">giờ tàu HĐ1 (Báo Văn Hoá, 2024)</a>, <a href="https://sunparadiseland.com/SunParadiseLandDaNang/tin-tuc/cap-nhat-lich-phun-lua-cau-rong-da-nang-moi-nhat-2026-39683">lịch Cầu Rồng 2026</a>, <a href="https://vinwonders.com/vi/bai-viet-du-lich/pho-di-bo-o-hue/">giờ phố đi bộ Nguyễn Đình Chiểu</a>, <a href="https://www.vietnamtourism.com/vi/lang-minh-mang-o-hue-lich-su-diem-tham-quan-ve-va-cach-di">Lăng Minh Mạng</a>. <a href="https://vinwonders.com/vi/wonderpedia/news/san-bay-phu-bai-hue/">giá taxi sân bay Phú Bài</a>, <a href="https://nhandan.vn/ao-moi-cho-doan-tau-di-san-post951790.html">giá vé tàu</a>, <a href="https://www.vietnamtourism.com/vi/thuyen-thung-o-hoi-an-cam-nang-ay-u-ve-rung-dua-cam-thanh">giá thuyền thúng</a>, <a href="https://www.vietnamtourism.com/vi/ve-pho-co-hoi-an-gia-noi-mua-ve-bao-gom-nhung-gi-va-co-bi">vé phố cổ Hội An</a>. Khoảng cách, thời gian di chuyển và gợi ý quán ăn là ước lượng, chưa đối chiếu tại chỗ.
+</footer>
+
+<script>
+(function(){
+  var boxes=document.querySelectorAll('.todo input'),KEY='trip-hue-danang-todo',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+  boxes.forEach(function(b){
+    if(saved[b.id])b.checked=true;
+    b.addEventListener('change',function(){saved[b.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}});
+  });
+  var links=document.querySelectorAll('nav.days a'),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'})}}})},{rootMargin:'-30% 0px -60% 0px'});
+    document.querySelectorAll('main section').forEach(function(s){io.observe(s)});
+  }
+})();
+</script>
+</body>
+</html>
